@@ -68,7 +68,6 @@ function addTodo() {
 
   // 정렬 (우선순위 + 중요도)
   sortTodos();
-
   console.log(todoList);
 
   // localStroage에 저장
@@ -160,7 +159,15 @@ function saveTodos() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(todoList));
 }
 
-function loadTodos() {}
+function loadTodos() {
+  // localStroage에 저장했던 할일 목록(json문자열)을 로딩해와 객체배열로 변환해야 함.
+  const savedTodos = localStorage.getItem(STORAGE_KEY); // 문자열을 반환
+
+  if (savedTodos) {
+    todoList = JSON.parse(savedTodos); // 객체배열로 변환
+    sortTodos();
+  }
+}
 
 function renderTodos() {
   // 할일 목록(todoList 배열)을 화면에 출력하는 함수
@@ -217,6 +224,7 @@ function renderTodos() {
     todoListTag.append(html); // 하나의 할일을 ul태그에 출력(끝에 첨부)
   });
 
+  // XSS 방지
   function escapeHtml(text) {
     return text
       .replace(/&/g, "&amp;")
